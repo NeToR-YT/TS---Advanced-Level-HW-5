@@ -1,0 +1,15 @@
+<nav class="main-nav">
+  <div class="nav-container">
+    <a routerLink="/courses" class="nav-brand">
+      <span>Course Manager</span>
+    </a>
+    <div class="nav-links">
+      <a routerLink="/courses" routerLinkActive="active" class="nav-link">View Courses</a>
+      <a routerLink="/courses-manager" routerLinkActive="active" class="nav-link">Manage Courses</a>
+      <a routerLink="/courses-http" routerLinkActive="active" class="nav-link">HTTP Courses</a>
+    </div>
+  </div>
+</nav>
+<main>
+  <router-outlet />
+</main>

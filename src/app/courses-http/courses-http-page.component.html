@@ -1,0 +1,96 @@
+<section class="http-page">
+  <div class="page-header">
+    <div class="page-header-content">
+      <h1 class="page-title">
+        <span class="page-icon">🌐</span>
+        Курси через HTTP
+      </h1>
+      <p class="page-subtitle">Дані завантажуються з локального mock API (json-server)</p>
+      <div class="api-badge">
+        <span class="api-dot"></span>
+        GET http://localhost:3000/courses
+      </div>
+    </div>
+    <button
+      id="reload-courses-btn"
+      class="reload-btn"
+      (click)="loadCourses()"
+      [disabled]="isLoading"
+    >
+      <span class="reload-icon" [class.spinning]="isLoading">↻</span>
+      {{ isLoading ? 'Завантаження...' : 'Оновити' }}
+    </button>
+  </div>
+
+  <!-- Loading state -->
+  @if (isLoading) {
+    <div class="state-container loading-state" id="loading-indicator">
+      <div class="spinner">
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+      </div>
+      <p class="state-title">Завантаження курсів...</p>
+      <p class="state-subtitle">Виконується HTTP-запит до API</p>
+    </div>
+  }
+
+  <!-- Error state -->
+  @if (!isLoading && errorMessage) {
+    <div class="state-container error-state" id="error-message">
+      <div class="error-icon">⚠️</div>
+      <p class="state-title">Помилка завантаження</p>
+      <p class="state-subtitle">{{ errorMessage }}</p>
+      <div class="error-hint">
+        <code>json-server --watch db.json --port 3000</code>
+      </div>
+      <button id="retry-btn" class="retry-btn" (click)="loadCourses()">
+        Спробувати знову
+      </button>
+    </div>
+  }
+
+  <!-- Success state — course list -->
+  @if (!isLoading && !errorMessage && courses.length > 0) {
+    <div class="courses-meta">
+      <span class="courses-count">{{ courses.length }} курсів завантажено</span>
+      <span class="source-badge">📡 json-server</span>
+    </div>
+    <div class="courses-grid" id="courses-list">
+      @for (course of courses; track course.id) {
+        <article class="course-card" [attr.data-category]="course.category">
+          <div class="card-header">
+            <span class="category-icon">{{ getCategoryIcon(course.category) }}</span>
+            <span class="course-id">#{{ course.id }}</span>
+          </div>
+          <h2 class="course-title">{{ course.title }}</h2>
+          <div class="course-meta">
+            <span class="badge badge-category">{{ course.category }}</span>
+            <span class="badge badge-duration">
+              <span class="duration-icon">⏱</span>
+              {{ course.duration }} год
+            </span>
+          </div>
+          <div class="card-footer">
+            <div class="progress-bar">
+              <div
+                class="progress-fill"
+                [style.width.%]="Math.min((course.duration / 40) * 100, 100)"
+              ></div>
+            </div>
+            <span class="progress-label">{{ course.duration }}/40 год</span>
+          </div>
+        </article>
+      }
+    </div>
+  }
+
+  <!-- Empty state -->
+  @if (!isLoading && !errorMessage && courses.length === 0) {
+    <div class="state-container empty-state" id="empty-state">
+      <div class="empty-icon">📭</div>
+      <p class="state-title">Курсів не знайдено</p>
+      <p class="state-subtitle">API повернув порожній список</p>
+    </div>
+  }
+</section>
