@@ -1,0 +1,116 @@
+<div class="container">
+  <h1>Courses Manager</h1>
+  
+  <!-- Add Course Form -->
+  <div class="form-section">
+    <h2>Add New Course</h2>
+    <form [formGroup]="courseForm" (ngSubmit)="onSubmit()" class="course-form">
+      <div class="form-group">
+        <label for="title">Title:</label>
+        <input 
+          id="title" 
+          type="text" 
+          formControlName="title" 
+          placeholder="Enter course title"
+        />
+        @if (titleControl?.invalid && (titleControl?.dirty || titleControl?.touched)) {
+          <small class="error">
+            @if (titleControl?.hasError('required')) {
+              Title is required
+            } @else if (titleControl?.hasError('minlength')) {
+              Title must be at least 3 characters
+            }
+          </small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category:</label>
+        <input 
+          id="category" 
+          type="text" 
+          formControlName="category" 
+          placeholder="Enter category"
+        />
+        @if (categoryControl?.invalid && (categoryControl?.dirty || categoryControl?.touched)) {
+          <small class="error">Category is required</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="duration">Duration (hours):</label>
+        <input 
+          id="duration" 
+          type="number" 
+          formControlName="duration" 
+          min="1" 
+          max="200"
+        />
+        @if (durationControl?.invalid && (durationControl?.dirty || durationControl?.touched)) {
+          <small class="error">
+            @if (durationControl?.hasError('required')) {
+              Duration is required
+            } @else if (durationControl?.hasError('min')) {
+              Duration must be at least 1 hour
+            } @else if (durationControl?.hasError('max')) {
+              Duration cannot exceed 200 hours
+            }
+          </small>
+        }
+      </div>
+
+      <button 
+        type="submit" 
+        [disabled]="courseForm.invalid"
+        class="btn btn-primary"
+      >
+        Add Course
+      </button>
+    </form>
+  </div>
+
+  <!-- Courses List -->
+  <div class="courses-section">
+    <h2>Courses List</h2>
+    @if (courses$ | async; as courses) {
+      @if (courses.length > 0) {
+        <div class="courses-grid">
+          @for (course of courses; track course.id) {
+            <div class="course-card">
+              <div class="course-header">
+                <h3>{{ course.title }}</h3>
+                <button 
+                  class="btn btn-danger btn-sm"
+                  (click)="onDeleteCourse(course.id)"
+                  title="Delete course"
+                >
+                  ×
+                </button>
+              </div>
+              <div class="course-details">
+                <p><strong>Category:</strong> {{ course.category }}</p>
+                <p><strong>Duration:</strong> {{ course.duration }} hours</p>
+                <p><strong>ID:</strong> {{ course.id }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <p class="no-courses">No courses available. Add your first course above!</p>
+      }
+    } @else {
+      <p class="loading">Loading courses...</p>
+    }
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <app-confirm-modal
+    [isOpen]="isDeleteModalOpen"
+    title="Delete Course"
+    message="Are you sure you want to delete this course? This action cannot be undone."
+    confirmText="Delete"
+    cancelText="Cancel"
+    (confirm)="onConfirmDelete()"
+    (cancel)="onCancelDelete()"
+  />
+</div>
