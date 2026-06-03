@@ -1,0 +1,21 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* Match courses page --surface so the viewport never shows a white band below the app */
+html {
+  background-color: #0f1419;
+}
+
+html,
+body {
+  min-height: 100dvh;
+  margin: 0;
+}
+
+body {
+  background-color: #0f1419;
+}
+
+app-root {
+  display: block;
+  min-height: 100dvh;
+}
