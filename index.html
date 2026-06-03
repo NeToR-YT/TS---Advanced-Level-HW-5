@@ -2,16 +2,160 @@
 <html lang="uk">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Менеджер подій — керуйте зустрічами, завданнями та нагадуваннями в одному місці" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-    <title>EventFlow — Менеджер подій</title>
+    <title>Task Manager — TypeScript Middle Level</title>
+    <meta
+      name="description"
+      content="Type-safe browser task manager built with TypeScript: generics, utility types, type guards, and enum-driven status/priority management."
+    />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "@/types":    "./dist/scripts/types/index.js",
+          "@/utils":    "./dist/scripts/utils/index.js",
+          "@/services": "./dist/scripts/services/index.js",
+          "@/hooks":    "./dist/scripts/hooks/index.js",
+          "@/ui":       "./dist/scripts/ui/index.js",
+          "@/demo":     "./dist/scripts/demo/index.js"
+        }
+      }
+    </script>
+    <script type="module" src="./dist/scripts/main.js"></script>
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
+    <div class="app">
+      <!-- ───── Header ───── -->
+      <header class="app-header">
+        <span class="app-header__eyebrow">TypeScript · Middle Level · HW 4</span>
+        <h1 class="app-header__title">Task Manager</h1>
+        <p class="app-header__subtitle">
+          Повністю типізований менеджер задач — generics, utility types, type guards, enum'и
+        </p>
+      </header>
+
+      <!-- ───── Stats ───── -->
+      <section class="stats" aria-label="Task statistics">
+        <div class="stat-card" id="stat-total">
+          <div class="stat-card__value" id="stat-total-value">—</div>
+          <div class="stat-card__label">Total</div>
+        </div>
+        <div class="stat-card" id="stat-todo">
+          <div class="stat-card__value" id="stat-todo-value">—</div>
+          <div class="stat-card__label">To Do</div>
+        </div>
+        <div class="stat-card" id="stat-inprogress">
+          <div class="stat-card__value" id="stat-inprogress-value">—</div>
+          <div class="stat-card__label">In Progress</div>
+        </div>
+        <div class="stat-card" id="stat-done">
+          <div class="stat-card__value" id="stat-done-value">—</div>
+          <div class="stat-card__label">Done</div>
+        </div>
+      </section>
+
+      <!-- ───── Main body ───── -->
+      <div class="app-body">
+
+        <!-- ── Sidebar: Form ── -->
+        <aside class="panel" aria-label="Task form">
+          <h2 class="panel__title" id="form-heading">Add New Task</h2>
+
+          <form class="form" id="task-form" novalidate>
+            <!-- Title -->
+            <div class="form__field">
+              <label class="form__label" for="task-title">Title</label>
+              <input
+                class="form__input"
+                id="task-title"
+                type="text"
+                placeholder="Task title…"
+                required
+                autocomplete="off"
+              />
+            </div>
+
+            <!-- Description -->
+            <div class="form__field">
+              <label class="form__label" for="task-description">Description</label>
+              <textarea
+                class="form__textarea"
+                id="task-description"
+                placeholder="What needs to be done?"
+                rows="3"
+              ></textarea>
+            </div>
+
+            <!-- Status + Priority -->
+            <div class="form__row">
+              <div class="form__field">
+                <label class="form__label" for="task-status">Status</label>
+                <select class="form__select" id="task-status">
+                  <option value="Todo">To Do</option>
+                  <option value="InProgress">In Progress</option>
+                  <option value="Done">Done</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+              </div>
+
+              <div class="form__field">
+                <label class="form__label" for="task-priority">Priority</label>
+                <select class="form__select" id="task-priority">
+                  <option value="Low">Low</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="High">High</option>
+                  <option value="Critical">Critical</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="form__actions">
+              <button class="btn btn--primary" id="form-submit" type="submit">
+                Add Task
+              </button>
+              <button
+                class="btn btn--secondary"
+                id="form-cancel"
+                type="button"
+                style="display: none"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        </aside>
+
+        <!-- ── Main: Filters + List ── -->
+        <main>
+          <!-- Filters -->
+          <section class="filters" aria-label="Task filters">
+            <span class="filters__label">Filter:</span>
+
+            <select class="filter-select" id="filter-status" aria-label="Filter by status">
+              <option value="all">All statuses</option>
+              <option value="Todo">To Do</option>
+              <option value="InProgress">In Progress</option>
+              <option value="Done">Done</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+
+            <select class="filter-select" id="filter-priority" aria-label="Filter by priority">
+              <option value="all">All priorities</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+              <option value="Critical">Critical</option>
+            </select>
+          </section>
+
+          <!-- Task list -->
+          <div class="task-list" id="task-list" role="list" aria-label="Task list">
+            <!-- Populated by main.js -->
+          </div>
+        </main>
+      </div>
+    </div>
   </body>
 </html>
